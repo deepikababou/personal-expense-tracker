@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple personal expense tracker to manage income, expenses, and monthly budgets." />
+  <title>SpendWise — Personal Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="SpendWise home">
+        <span class="brand-mark">S</span>
+        <span>spend<span class="brand-light">wise</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#transactions"><span class="nav-icon">↕</span> Transactions</a>
+        <a class="nav-link" href="#insights"><span class="nav-icon">▥</span> Insights</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Small steps, big savings.</strong>
+          <p>Keep an eye on your spending and build better habits.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar">U</div>
+          <div><strong>Your account</strong><span>Personal workspace</span></div>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-label">PERSONAL FINANCE</p>
+          <h1>Good day! <span class="wave">✦</span></h1>
+          <p class="subheading">Here’s your financial overview.</p>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="export-btn" title="Export transactions as CSV" aria-label="Export CSV">⇩</button>
+          <button class="primary-btn" id="open-modal-btn"><span>＋</span> Add transaction</button>
+        </div>
+      </header>
+
+      <section class="summary-grid" aria-label="Financial summary">
+        <article class="summary-card balance-card">
+          <div class="card-top"><span>Total balance</span><span class="card-symbol">◉</span></div>
+          <div class="amount" id="balance-value">₹0.00</div>
+          <div class="card-foot"><span class="positive-dot"></span><span>Income minus expenses</span></div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Total income</span><span class="mini-icon income-icon">↙</span></div>
+          <div class="amount" id="income-value">₹0.00</div>
+          <div class="card-foot muted">Money received</div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>Total expenses</span><span class="mini-icon expense-icon">↗</span></div>
+          <div class="amount" id="expense-value">₹0.00</div>
+          <div class="card-foot muted">Money spent</div>
+        </article>
+        <article class="summary-card">
+          <div class="card-top"><span>This month</span><span class="mini-icon month-icon">▦</span></div>
+          <div class="amount" id="month-expense-value">₹0.00</div>
+          <div class="card-foot muted" id="month-label">Current month expenses</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel spending-panel" id="insights">
+          <div class="panel-heading">
+            <div><h2>Spending overview</h2><p>Where your money goes</p></div>
+            <select id="chart-period" class="select-control" aria-label="Chart period">
+              <option value="month">This month</option>
+              <option value="all">All time</option>
+            </select>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="spending-chart" aria-label="Expense breakdown chart"></canvas>
+            <div class="chart-empty" id="chart-empty">Add expenses to see your spending breakdown.</div>
+          </div>
+          <div class="legend" id="chart-legend"></div>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-heading">
+            <div><h2>Quick insight</h2><p>Your spending snapshot</p></div>
+            <span class="insight-spark">✧</span>
+          </div>
+          <div class="insight-highlight">
+            <span class="insight-label">TOP SPENDING CATEGORY</span>
+            <strong id="top-category">No data yet</strong>
+            <p id="top-category-note">Your top expense category will appear here.</p>
+          </div>
+          <div class="insight-row"><span>Transactions</span><strong id="transaction-count">0</strong></div>
+          <div class="insight-row"><span>Average expense</span><strong id="average-expense">₹0.00</strong></div>
+          <div class="insight-row"><span>Latest activity</span><strong id="latest-date">—</strong></div>
+        </article>
+      </section>
+
+      <section class="panel transactions-panel" id="transactions">
+        <div class="panel-heading transactions-heading">
+          <div><h2>Recent transactions</h2><p>Track your latest money movement</p></div>
+          <div class="filters">
+            <input type="search" id="search-input" class="search-input" placeholder="⌕  Search..." aria-label="Search transactions" />
+            <select id="type-filter" class="select-control" aria-label="Filter by type">
+              <option value="all">All types</option><option value="income">Income</option><option value="expense">Expenses</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>TRANSACTION</th><th>CATEGORY</th><th>DATE</th><th>TYPE</th><th class="align-right">AMOUNT</th><th></th></tr></thead>
+            <tbody id="transaction-list"></tbody>
+          </table>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration">＋</div>
+            <strong>No transactions yet</strong>
+            <p>Add your first income or expense to get started.</p>
+            <button class="text-btn" id="empty-add-btn">Add your first transaction</button>
+          </div>
+        </div>
+      </section>
+      <footer>SpendWise <span>·</span> Your money, made clearer.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><span class="eyebrow">NEW ENTRY</span><h2 id="modal-title">Add transaction</h2></div><button class="close-btn" id="close-modal-btn" aria-label="Close">×</button></div>
+      <form id="transaction-form">
+        <div class="field"><label>Transaction type</label><div class="type-toggle">
+          <label><input type="radio" name="type" value="expense" checked><span>↗ Expense</span></label>
+          <label><input type="radio" name="type" value="income"><span>↙ Income</span></label>
+        </div></div>
+        <div class="field"><label for="title-input">Title</label><input id="title-input" name="title" type="text" placeholder="e.g. Grocery shopping" maxlength="50" required /></div>
+        <div class="form-row">
+          <div class="field"><label for="amount-input">Amount (₹)</label><input id="amount-input" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div>
+          <div class="field"><label for="category-input">Category</label><select id="category-input" name="category" required></select></div>
+        </div>
+        <div class="field"><label for="date-input">Date</label><input id="date-input" name="date" type="date" required /></div>
+        <div class="form-actions"><button type="button" class="secondary-btn" id="cancel-btn">Cancel</button><button type="submit" class="primary-btn">Save transaction</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
